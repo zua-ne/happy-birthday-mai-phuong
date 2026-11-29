@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday Mai Phương</title>
+  <meta name="description" content="Một món quà sinh nhật bí mật dành riêng cho Nguyễn Thị Mai Phương.">
+  <meta name="theme-color" content="#1565c0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='26' width='48' height='32' rx='4' fill='%231e88e5'/%3E%3Crect x='4' y='18' width='56' height='12' rx='3' fill='%2342a5f5'/%3E%3Crect x='28' y='18' width='8' height='40' fill='%23fff'/%3E%3Cpath d='M32 18c-6-12-18-10-14-2 2 3 8 3 14 2zm0 0c6-12 18-10 14-2-2 3-8 3-14 2z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- ============ NỀN TRỜI ============ -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+    <div class="twinkles" id="twinkles"></div>
+  </div>
+
+  <!-- lớp hiệu ứng -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="balloons" class="balloon-layer" aria-hidden="true"></div>
+  <div id="wishes" class="wish-layer"></div>
+  <div id="notes" class="note-layer" aria-hidden="true"></div>
+
+  <!-- ============ MÀN HÌNH MỞ ĐẦU ============ -->
+  <section id="intro" class="intro" aria-label="Hộp quà bí mật">
+    <div class="intro-stars" id="introStars" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <div class="gift" id="gift" aria-hidden="true">
+        <div class="gift-rays"></div>
+        <div class="gift-lid">
+          <div class="gift-bow"><span class="loop l"></span><span class="loop r"></span><span class="knot"></span></div>
+        </div>
+        <div class="gift-box"></div>
+        <div class="gift-tag">M.P</div>
+      </div>
+      <h1 class="intro-title">Một món quà bí mật dành riêng cho<br><strong>Nguyễn Thị Mai Phương!</strong></h1>
+      <button class="btn btn-gift" id="openGift" type="button">
+        <span>Mở quà ngay</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="intro-hint">Bật âm thanh lên nhé 🔊</p>
+    </div>
+  </section>
+
+  <!-- ============ NỘI DUNG CHÍNH ============ -->
+  <main id="main" class="main" aria-hidden="true">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <p class="eyebrow" data-protect>Hôm nay là một ngày đặc biệt</p>
+      <h2 class="hb-title" data-protect>
+        <span class="hb-word">HAPPY</span> <span class="hb-word">BIRTHDAY</span>
+      </h2>
+      <h1 class="name" id="name" data-protect aria-label="Nguyễn Thị Mai Phương">NGUYỄN THỊ MAI PHƯƠNG</h1>
+      <p class="tagline" data-protect>Chúc cô gái hay ngủ nhất thế giới có một sinh nhật thật đáng nhớ!</p>
+
+      <div class="stickers">
+        <figure class="sticker s1" data-protect tabindex="0" role="button" aria-label="Sticker Mai Phương đang ngủ — chạm để nghe lời thoại">
+          <svg class="hat" viewBox="0 0 80 96" aria-hidden="true">
+            <defs><linearGradient id="hatG" x1="0" x2="1"><stop offset="0" stop-color="#42a5f5"/><stop offset="1" stop-color="#1565c0"/></linearGradient></defs>
+            <path d="M40 6 L74 86 Q40 98 6 86 Z" fill="url(#hatG)"/>
+            <path d="M24 46 L56 46 M16 66 L64 66" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+            <circle cx="28" cy="56" r="3" fill="#ffd76a"/><circle cx="52" cy="76" r="3" fill="#ffd76a"/><circle cx="44" cy="34" r="3" fill="#ffd76a"/>
+            <path d="M6 86 Q40 98 74 86" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="40" cy="7" r="8" fill="#fff"/>
+          </svg>
+          <div class="sticker-img"><img src="images/face-1.webp" alt="Mai Phương ngủ say" width="480" height="480"></div>
+          <span class="zzz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span>
+          <div class="speech" role="status" aria-live="polite"></div>
+        </figure>
+
+        <figure class="sticker s2" data-protect tabindex="0" role="button" aria-label="Sticker Mai Phương ôm điện thoại ngủ — chạm để nghe lời thoại">
+          <svg class="crown" viewBox="0 0 100 64" aria-hidden="true">
+            <defs><linearGradient id="crG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffc93c"/></linearGradient></defs>
+            <path d="M8 56 L4 14 L28 34 L50 4 L72 34 L96 14 L92 56 Z" fill="url(#crG)" stroke="#e0a800" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="8" y="50" width="84" height="10" rx="4" fill="#ffc93c" stroke="#e0a800" stroke-width="2.5"/>
+            <circle cx="50" cy="38" r="6" fill="#42a5f5"/><circle cx="26" cy="44" r="4" fill="#90caf9"/><circle cx="74" cy="44" r="4" fill="#90caf9"/>
+          </svg>
+          <div class="sticker-img"><img src="images/face-2.webp" alt="Mai Phương ngủ ôm điện thoại" width="480" height="480"></div>
+          <span class="zzz z-left" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span>
+          <div class="speech" role="status" aria-live="polite"></div>
+        </figure>
+      </div>
+      <p class="tap-hint" data-protect>Chạm vào ảnh để nghe công chúa nói mớ 💬</p>
+      <a class="scroll-cue" href="#cake" data-protect aria-label="Cuộn xuống">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- BÁNH SINH NHẬT -->
+    <section class="section cake-section reveal" id="cake">
+      <div class="card cake-card" data-protect>
+        <h2 class="section-title">Mai Phương ơi, hãy nhắm mắt và ước một điều nhé!</h2>
+        <div class="cake" id="cakeEl" aria-label="Bánh sinh nhật màu xanh với nến đang cháy" role="img">
+          <div class="candles">
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle tall"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          </div>
+          <div class="tier tier-top"><span class="drip"></span></div>
+          <div class="tier tier-bottom"><span class="drip"></span><span class="cake-name">Mai Phương</span></div>
+          <div class="plate"></div>
+        </div>
+        <div class="cake-actions">
+          <button class="btn btn-primary" id="blowBtn" type="button">Thổi nến 🌬️</button>
+          <button class="btn btn-ghost" id="micBtn" type="button">Thổi bằng micro 🎤</button>
+        </div>
+        <div class="mic-meter" id="micMeter" hidden>
+          <div class="mic-bar"><span id="micLevel"></span></div>
+          <p>Thổi thật mạnh vào micro nào… <button class="link-btn" id="micStop" type="button">Dừng</button></p>
+        </div>
+        <p class="mic-msg" id="micMsg" role="status" aria-live="polite"></p>
+        <p class="wish-done" id="wishDone" role="status" aria-live="polite" hidden>Điều ước của Mai Phương nhất định sẽ thành hiện thực!</p>
+        <button class="link-btn relight" id="relightBtn" type="button" hidden>Thắp lại nến 🕯️</button>
+      </div>
+    </section>
+
+    <!-- GÓC ẢNH -->
+    <section class="section gallery reveal" id="gallery">
+      <h2 class="section-title big" data-protect>Những khoảnh khắc ngủ quên cả thế giới</h2>
+      <div class="polaroids">
+        <figure class="polaroid p1" data-protect>
+          <span class="tape" aria-hidden="true"></span>
+          <button class="polaroid-photo" type="button" data-full="images/photo-1.webp" data-cap="Ngủ trưa – cấp độ chuyên gia" aria-label="Xem ảnh lớn: Ngủ trưa – cấp độ chuyên gia">
+            <img src="images/photo-1.webp" alt="Mai Phương ngủ trưa trên tấm cách nhiệt" loading="lazy" width="1000" height="1130">
+          </button>
+          <figcaption>Ngủ trưa – cấp độ chuyên gia</figcaption>
+          <span class="stk stk-moon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A16 16 0 0 1 30 6z" fill="#ffd76a" stroke="#fff" stroke-width="3"/><circle cx="22" cy="26" r="2" fill="#1565c0"/><circle cx="30" cy="30" r="2" fill="#1565c0"/></svg>
+          </span>
+          <span class="stk stk-zzz" aria-hidden="true">Zzz…</span>
+        </figure>
+        <figure class="polaroid p2" data-protect>
+          <span class="tape" aria-hidden="true"></span>
+          <button class="polaroid-photo" type="button" data-full="images/photo-2.webp" data-cap="Ôm điện thoại sạc pin… cho chính mình" aria-label="Xem ảnh lớn: Ôm điện thoại sạc pin cho chính mình">
+            <img src="images/photo-2.webp" alt="Mai Phương ngủ ôm điện thoại" loading="lazy" width="753" height="1000">
+          </button>
+          <figcaption>Ôm điện thoại sạc pin… cho chính mình</figcaption>
+          <span class="stk stk-battery" aria-hidden="true">
+            <svg viewBox="0 0 64 34"><rect x="2" y="3" width="52" height="28" rx="6" fill="#fff" stroke="#1565c0" stroke-width="3"/><rect x="56" y="11" width="6" height="12" rx="2" fill="#1565c0"/><rect x="7" y="8" width="42" height="18" rx="3" fill="#4fc3f7"/><path d="M30 9 L23 19 h7 l-3 7 9-11 h-7 l3-6z" fill="#fff"/></svg>
+          </span>
+          <span class="stk stk-heart" aria-hidden="true">
+            <svg viewBox="0 0 48 44"><path d="M24 42S3 29 3 15A11 11 0 0 1 24 9a11 11 0 0 1 21 6c0 14-21 27-21 27z" fill="#ff8fb7" stroke="#fff" stroke-width="3"/></svg>
+          </span>
+        </figure>
+      </div>
+      <p class="quote" data-protect>“Dù thế giới ngoài kia có bao nhiêu deadline, Mai Phương vẫn luôn biết cách dành thời gian để sạc lại năng lượng.”</p>
+    </section>
+
+    <!-- LÁ THƯ -->
+    <section class="section letter-section reveal" id="letter">
+      <h2 class="section-title big" data-protect>Lá thư sinh nhật bí mật</h2>
+      <button class="envelope" id="envelope" type="button" data-protect aria-expanded="false" aria-controls="letterPaper">
+        <span class="env-back"></span>
+        <span class="env-peek"><span>Gửi Mai Phương ♡</span></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal" aria-hidden="true">♥</span>
+        <span class="env-label">Nhấn để mở thư</span>
+      </button>
+      <article class="letter-paper" id="letterPaper" data-protect hidden>
+        <p class="ln greet">Gửi Nguyễn Thị Mai Phương,</p>
+        <p class="ln">Chúc mừng sinh nhật nhé! Chúc tuổi mới luôn xinh đẹp, vui vẻ, gặp nhiều may mắn và có thật nhiều tiền. Mong rằng mọi điều tốt đẹp nhất sẽ đến, những chuyện không vui sẽ qua đi và mỗi ngày đều có thêm lý do để mỉm cười.</p>
+        <p class="ln">Chúc công việc thuận lợi, deadline ít đi, lương tăng lên, ăn ngon, ngủ kỹ và lúc nào cũng tràn đầy năng lượng.</p>
+        <p class="ln">Đặc biệt, chúc Mai Phương có thể ngủ bất cứ khi nào muốn mà không bị ai đánh thức!</p>
+        <p class="ln sign">Happy Birthday! 💙</p>
+      </article>
+    </section>
+
+    <!-- LỜI CHÚC THÊM + KẾT -->
+    <section class="section finale reveal" id="finale">
+      <div class="card more-card" data-protect>
+        <h2 class="section-title">Vẫn chưa đủ lời chúc?</h2>
+        <div class="more-wish" id="moreWish" role="status" aria-live="polite">Nhấn nút bên dưới để mở một lời chúc bất ngờ ✨</div>
+        <button class="btn btn-primary" id="moreBtn" type="button">Nhận thêm lời chúc ✨</button>
+      </div>
+      <div class="ending" data-protect>
+        <h2 class="ending-title">Happy Birthday,<br><span>Nguyễn Thị Mai Phương!</span></h2>
+        <p>Chúc một tuổi mới thật rực rỡ, hạnh phúc và đáng nhớ.</p>
+      </div>
+    </section>
+
+    <footer class="footer" data-protect>Một món quà nhỏ được làm riêng cho Mai Phương 💙</footer>
+  </main>
+
+  <!-- ============ TRÌNH PHÁT NHẠC ============ -->
+  <div class="player" id="player" data-protect hidden>
+    <button class="player-btn" id="playBtn" type="button" aria-label="Tạm dừng nhạc" aria-pressed="true">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+    <div class="player-info">
+      <span class="player-title">Happy Birthday · bản phối từ âm thanh video</span>
+      <label class="vol">
+        <span class="sr-only">Âm lượng</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6" aria-label="Âm lượng">
+      </label>
+    </div>
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <audio id="bgm" src="audio/happy-birthday-mai-phuong.mp3" preload="auto" loop></audio>
+
+  <!-- ============ XEM ẢNH LỚN ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh" hidden>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Đóng ảnh">×</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
